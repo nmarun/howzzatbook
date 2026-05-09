@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/2010/manifest">
+  <Identity Name="57369nmarun.HowzzatBook" Publisher="CN=D36A30BF-CF67-4569-8241-3F61BBE722A6" Version="2.0.0.9" />
+  <Properties>
+    <DisplayName>Howzzat Book</DisplayName>
+    <PublisherDisplayName>nmarun</PublisherDisplayName>
+    <Logo>Assets\HowzzatBook50x50.png</Logo>
+  </Properties>
+  <Prerequisites>
+    <OSMinVersion>6.2.1</OSMinVersion>
+    <OSMaxVersionTested>6.2.1</OSMaxVersionTested>
+  </Prerequisites>
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="HowzzatBook.App">
+      <VisualElements DisplayName="Howzzat Book" Logo="Assets\HowzzatBook150x150.png" SmallLogo="Assets\HowzzatBook30x30.png" Description="Searches for matching book titles or books by author and gets the ratings for the book from various sites." ForegroundText="dark" BackgroundColor="#fdf6cc">
+        <DefaultTile WideLogo="Assets\HowzzatBook310x150.png" ShowName="noLogos" />
+        <SplashScreen Image="Assets\HowzzatBookSplashScreen.png" />
+        <InitialRotationPreference>
+          <Rotation Preference="landscape" />
+          <Rotation Preference="landscapeFlipped" />
+        </InitialRotationPreference>
+      </VisualElements>
+      <Extensions>
+        <Extension Category="windows.search" />
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="privateNetworkClientServer" />
+    <Capability Name="internetClientServer" />
+  </Capabilities>
+</Package>

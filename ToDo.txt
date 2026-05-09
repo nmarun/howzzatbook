@@ -1,0 +1,1 @@
+* Get Amazon top seller titles using a background task, store it locally and get updates every 24 hrs.

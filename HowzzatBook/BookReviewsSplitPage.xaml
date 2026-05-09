@@ -1,0 +1,614 @@
+﻿<Page
+    x:Name="pageRoot"
+    x:Class="HowzzatBook.BookReviewsSplitPage"
+    DataContext="{Binding DefaultViewModel, RelativeSource={RelativeSource Self}}"
+    IsTabStop="false"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:HowzzatBook"
+    xmlns:common="using:HowzzatBook.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:UI="using:Microsoft.Advertising.WinRT.UI"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <common:StringTruncateConverter x:Key="StringTruncateConverter" />
+        <common:DescriptionLinkDisplayConverter x:Key="DescriptionLinkDisplayConverter" />
+    </Page.Resources>
+
+    <!--
+        This grid acts as a root panel for the page that defines two rows:
+        * Row 0 contains the back button and page title
+        * Row 1 contains the rest of the page layout
+    -->
+    <Grid Background="#fdf6cc">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="160"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Back button and page title -->
+        <Grid x:Name="titlePanel">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="backButton"
+                Click="GoBack"
+                Style="{StaticResource BackButtonStyle}"/>
+            <Image Source="Assets/HowzzatBook310x150.png" Grid.Column="1" VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left" Stretch="None"/>
+        </Grid>
+
+        <Grid Grid.Row="0" x:Name="snappedGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="95"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Image Source="Assets/HowzzatBook200x93.png" Grid.Column="1" VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left" Stretch="None" x:Name="SnappedAppImage" ToolTipService.ToolTip="Howzzat Book"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Please run the application in Full Screen or Filled mode."
+                       Style="{StaticResource BasicTextStyle}" />
+        </Grid>
+        <ProgressBar x:Name="progressBar" Grid.Row="1"
+                     VerticalAlignment="Top" Height="30" Background="#fdf6cc"/>
+        <ScrollViewer x:Name="detailScroll"
+            AutomationProperties.AutomationId="ItemDetailScrollViewer"
+            Grid.Row="1"
+            Style="{StaticResource HorizontalScrollViewerStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="610"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Row="1" Margin="80, 0, 0, 0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Book Details" Style="{StaticResource BasicTextStyle}" FontSize="22" 
+                               VerticalAlignment="Center" Padding="20, 0, 0, 0"
+                               x:Name="BookDetailsHeader"/>
+
+                    <Grid Grid.Row="2" x:Name="BookDetailsGrid" Background="#BDCFE4"
+                          Height="Auto" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding ImageUrl}" Stretch="Uniform" MaxHeight="200" Margin="0, 20, 0, 0"/>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                    Margin="10, 20, 10, 0">
+                            <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                       FontSize="20" Text="{Binding Title}" TextWrapping="Wrap"
+                                                       Style="{StaticResource BasicTextStyle}"/>
+                            <ItemsControl ItemsSource="{Binding Authors}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <HyperlinkButton Content="{Binding}"
+                                                         VerticalAlignment="Center" FontSize="16"
+                                                         Tapped="AuthorSearchLinkTapped"
+                                                         IsTapEnabled="True"
+                                                         Padding="0, 0, 0, 0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                       FontSize="18" TextWrapping="Wrap"
+                                                       Style="{StaticResource BasicTextStyle}">
+                               <Run Text="ISBN: "/>
+                               <Run Text="{Binding Isbn}"/>
+                            </TextBlock>
+                            <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                       FontSize="18" TextWrapping="Wrap"
+                                                       Style="{StaticResource BasicTextStyle}">
+                               <Run Text="Publisher: "/>
+                               <Run Text="{Binding Publisher}"/>
+                            </TextBlock>
+                            <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                       FontSize="18" TextWrapping="Wrap"
+                                                       Style="{StaticResource BasicTextStyle}">
+                               <Run Text="Publication date: "/>
+                               <Run Text="{Binding PublicationDate}"/>
+                            </TextBlock>
+                            <TextBlock HorizontalAlignment="Left" VerticalAlignment="Center" 
+                                                       FontSize="18" TextWrapping="Wrap"
+                                                       Style="{StaticResource BasicTextStyle}">
+                               <Run Text="Number of pages: "/>
+                               <Run Text="{Binding NumberOfPages}"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Margin="10, 20, 10, 20">
+                            <TextBlock FontSize="16"
+                               Style="{StaticResource BasicTextStyle}"
+                               Text="{Binding Description, Converter={StaticResource StringTruncateConverter}, ConverterParameter=300}" />
+
+                            <HyperlinkButton Content="Show full description >" Click="ShowFullDescription"
+                                     Visibility="{Binding Description, Converter={StaticResource DescriptionLinkDisplayConverter}, ConverterParameter=300}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <StackPanel x:Name="itemDetail"
+                    Orientation="Horizontal" 
+                            Grid.Column="1"
+                            Grid.Row="2"
+                            DataContext="{Binding SelectedItem, ElementName=itemListView}">
+                    <StackPanel x:Name="AggregateGridPanel" Margin="20, 0, 0, 0">
+                        <Grid>
+                            <TextBlock Text="Book Review Summary" Style="{StaticResource BasicTextStyle}"
+                                   FontSize="22" Margin="20, 0, 0, 0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid Width="300" VerticalAlignment="Top" x:Name="AggregateGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="125"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="10"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{Binding ReviewFromSite}" Grid.ColumnSpan="5" FontSize="20"
+                                                       HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="5" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                            </Grid>
+                            <Rectangle Width="{Binding FiveStarWidth}" Grid.Row="2" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding FiveStarPercent}" />
+                            <TextBlock Text="{Binding FiveStarCount}" Grid.Row="2" Grid.Column="4" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="4" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                            </Grid>
+                            <Rectangle Width="{Binding FourStarWidth}" Grid.Row="4" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding FourStarPercent}" />
+                            <TextBlock Text="{Binding FourStarCount}" Grid.Row="4" Grid.Column="4" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                            <Grid Grid.Row="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="3" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                            </Grid>
+                            <Rectangle Width="{Binding ThreeStarWidth}" Grid.Row="6" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding ThreeStarPercent}" />
+                            <TextBlock Text="{Binding ThreeStarCount}" Grid.Row="6" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                            <Grid Grid.Row="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="2" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                            </Grid>
+                            <Rectangle Width="{Binding TwoStarWidth}" Grid.Row="8" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding TwoStarPercent}" />
+                            <TextBlock Text="{Binding TwoStarCount}" Grid.Row="8" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                            <Grid Grid.Row="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="1" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                            </Grid>
+                            <Rectangle Width="{Binding OneStarWidth}" Grid.Row="10" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding OneStarPercent}" />
+                            <TextBlock Text="{Binding OneStarCount}" Grid.Row="10" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Row="12" Grid.ColumnSpan="5" HorizontalAlignment="Center"
+                                                    Style="{StaticResource BasicTextStyle}" FontSize="20">
+                                            <Run Text="Average: " />
+                                            <Run Text="{Binding AverageReview}" />
+                            </TextBlock>
+                            <TextBlock Grid.Row="14" Grid.ColumnSpan="5" HorizontalAlignment="Center" FontSize="20"
+                                                    Style="{StaticResource BasicTextStyle}">
+                                            <Run Text="Total: " />
+                                            <Run Text="{Binding TotalReviewCount}" />
+                                            <Run Text=" reviews"/>
+                            </TextBlock>
+                        </Grid>
+                        <Grid Width="250" Height="250">
+                            <TextBlock Text="Loading ad..." 
+                       VerticalAlignment="Center" 
+                       HorizontalAlignment="Center"
+                       Style="{StaticResource BasicTextStyle}"/>
+                            <UI:AdControl ApplicationId="ec6615c8-dc88-4413-af37-1fc3b5603e85" 
+                          AdUnitId="104236"
+                          Width="250" Height="250" />
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel x:Name="ObservationsPanel" Margin="20, 0, 0, 0">
+                        <Grid>
+                            <TextBlock Text="Observations in words" FontSize="22" VerticalAlignment="Center"
+                                               Style="{StaticResource BasicTextStyle}" Margin="20, 0, 0, 0"/>
+                        </Grid>
+                        <ItemsControl x:Name="ObservationsItemsControl" VerticalAlignment="Top"
+                                              ItemsSource="{Binding}" Margin="0, 10, 0, 0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0, 0, 0, 20">
+                                        <Image Source="Assets/Images/BulletPoint.png" Margin="20, 0, 20, 0"
+                                                       Height="20" Width="20"/>
+                                        <TextBlock Text="{Binding}" Style="{StaticResource BasicTextStyle}"
+                                                           FontSize="18"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel x:Name="BookReviewsGridViewPanel" Margin="20, 0, 0, 0">
+                        <Grid>
+                            <TextBlock Text="Book Review" Style="{StaticResource BasicTextStyle}"
+                                       FontSize="22" Margin="20, 0, 0, 0" Grid.Column="3"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                        <GridView
+                            x:Name="BookReviewsGridView"
+                            AutomationProperties.AutomationId="ItemGridView"
+                            AutomationProperties.Name="Items In Group"
+                            SelectionMode="None"
+                            HorizontalAlignment="Center"
+                            Grid.Row="1"
+                            Grid.Column="3" 
+                            Margin="0, 10, 0, 0"
+                            Height="310"
+                            ItemsSource="{Binding}">
+                            <GridView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Width="300" VerticalAlignment="Top">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="125"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="{Binding ReviewFromSite}" Grid.ColumnSpan="5" FontSize="20"
+                                                       HorizontalAlignment="Center" Style="{StaticResource BasicTextStyle}"/>
+                                        <Grid Grid.Row="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="5" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                            <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                                        </Grid>
+                                        <Rectangle Width="{Binding FiveStarWidth}" Grid.Row="2" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding FiveStarPercent}" />
+                                        <TextBlock Text="{Binding FiveStarCount}" Grid.Row="2" Grid.Column="4" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                                        <Grid Grid.Row="4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="4" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                            <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                                        </Grid>
+                                        <Rectangle Width="{Binding FourStarWidth}" Grid.Row="4" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding FourStarPercent}" />
+                                        <TextBlock Text="{Binding FourStarCount}" Grid.Row="4" Grid.Column="4" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                                        <Grid Grid.Row="6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="3" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                            <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                                        </Grid>
+                                        <Rectangle Width="{Binding ThreeStarWidth}" Grid.Row="6" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding ThreeStarPercent}" />
+                                        <TextBlock Text="{Binding ThreeStarCount}" Grid.Row="6" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                                        <Grid Grid.Row="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="2" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                            <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                                        </Grid>
+                                        <Rectangle Width="{Binding TwoStarWidth}" Grid.Row="8" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding TwoStarPercent}" />
+                                        <TextBlock Text="{Binding TwoStarCount}" Grid.Row="8" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                                        <Grid Grid.Row="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="1" Style="{StaticResource BasicTextStyle}"
+                                                        VerticalAlignment="Center" FontSize="18"/>
+                                            <Image Source="Assets/Images/star.png" Height="20" Grid.Column="1"/>
+                                        </Grid>
+                                        <Rectangle Width="{Binding OneStarWidth}" Grid.Row="10" Grid.Column="2" Fill="#FFB71C" HorizontalAlignment="Left" ToolTipService.ToolTip="{Binding OneStarPercent}" />
+                                        <TextBlock Text="{Binding OneStarCount}" Grid.Row="10" Grid.Column="5" FontSize="18"
+                                                    Style="{StaticResource BasicTextStyle}" HorizontalAlignment="Right"/>
+                                        <TextBlock Grid.Row="12" Grid.ColumnSpan="5" HorizontalAlignment="Center"
+                                                    Style="{StaticResource BasicTextStyle}" FontSize="20">
+                                            <Run Text="Average: " />
+                                            <Run Text="{Binding AverageReview}" />
+                                        </TextBlock>
+                                        <TextBlock Grid.Row="14" Grid.ColumnSpan="5" HorizontalAlignment="Center" FontSize="20"
+                                                    Style="{StaticResource BasicTextStyle}">
+                                            <Run Text="Total: " />
+                                            <Run Text="{Binding TotalReviewCount}" />
+                                            <Run Text=" reviews"/>
+                                        </TextBlock>
+                                        <HyperlinkButton Grid.Row="16" Grid.ColumnSpan="5" HorizontalAlignment="Right" FontSize="16"
+                                                             NavigateUri="{Binding LinkToSite}" Foreground="Blue">
+                                            <HyperlinkButton.Content>
+                                                <TextBlock>
+                                                        <Run Text="{Binding LinkToSiteText}" />
+                                                        <Run Text=" >" />
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+
+                                    </Grid>
+                                </DataTemplate>
+                            </GridView.ItemTemplate>
+
+                            <GridView.ItemContainerStyle>
+                                <Style TargetType="GridViewItem">
+                                    <Setter Property="Margin" Value="20,0,0,10"/>
+                                </Style>
+                            </GridView.ItemContainerStyle>
+                        </GridView>
+                    </StackPanel>
+                    <TextBlock x:Name="NoReviewsFoundTextBlock" Style="{StaticResource BasicTextStyle}" FontSize="18"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <local:About x:Name="ucAbout" HorizontalAlignment="Right" Margin="0,0,-500,0" Grid.RowSpan="2" Grid.Column="1" Grid.ColumnSpan="3">
+            <local:About.Transitions>
+                <TransitionCollection>
+                    <ReorderThemeTransition/>
+                </TransitionCollection>
+            </local:About.Transitions>
+        </local:About>
+        <local:Help x:Name="ucHelp" HorizontalAlignment="Right" Margin="0,0,-500,0" Grid.RowSpan="2" Grid.Column="1" Grid.ColumnSpan="3">
+            <local:Help.Transitions>
+                <TransitionCollection>
+                    <ReorderThemeTransition/>
+                </TransitionCollection>
+            </local:Help.Transitions>
+        </local:Help>
+        <VisualStateManager.VisualStateGroups>
+
+            <!-- Visual states reflect the application's view state -->
+            <VisualStateGroup x:Name="ApplicationViewStates">
+                <VisualState x:Name="FullScreenLandscapeOrWide"/>
+
+                <!-- Filled uses a simpler list format in a narrower column -->
+                <VisualState x:Name="FilledOrNarrow">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="primaryColumn" Storyboard.TargetProperty="Width">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="420"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="ItemTemplate">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource Standard80ItemTemplate}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="Padding">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="60,0,66,0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <!--
+                    The page respects the narrower 100-pixel margin convention for portrait, and the page
+                    initially hides details to show only the list of items
+                -->
+                <VisualState x:Name="FullScreenPortrait">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="backButton" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PortraitBackButtonStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="Padding">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="100,0,90,60"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <!--
+                    When an item is selected in portrait the details display requires more extensive changes:
+                     * Hide the master list and the column is was in
+                     * Move item details down a row to make room for the title
+                     * Move the title directly above the details
+                     * Adjust margins and padding for details
+                 -->
+                <VisualState x:Name="FullScreenPortrait_Detail">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="backButton" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PortraitBackButtonStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="primaryColumn" Storyboard.TargetProperty="Width">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="(Grid.Row)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="(Grid.RowSpan)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="titlePanel" Storyboard.TargetProperty="(Grid.Column)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetailGrid" Storyboard.TargetProperty="Margin">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,0,60"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="Padding">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="100,0,90,0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <!--
+                    The back button and title have different styles when snapped, and the page
+                    initially hides details to show only the list of items
+                -->
+                <VisualState x:Name="Snapped">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="backButton" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SnappedBackButtonStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="pageTitle" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SnappedPageHeaderTextStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="primaryColumn" Storyboard.TargetProperty="Width">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="320"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="ItemTemplate">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource Standard80ItemTemplate}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="Padding">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="20,0,0,0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <!--
+                    When snapped and an item is selected the details display requires more extensive changes:
+                     * Hide the master list and the column is was in
+                     * Move item details down a row to make room for the title
+                     * Move the title directly above the details
+                     * Adjust margins and padding for details
+                     * Use a different font for title and subtitle
+                     * Adjust margins below subtitle
+                 -->
+                <VisualState x:Name="Snapped_Detail">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="backButton" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SnappedBackButtonStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="pageTitle" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SnappedPageHeaderTextStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="primaryColumn" Storyboard.TargetProperty="Width">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemListView" Storyboard.TargetProperty="Visibility">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="(Grid.Row)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="(Grid.RowSpan)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="titlePanel" Storyboard.TargetProperty="(Grid.Column)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="1"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetailTitlePanel" Storyboard.TargetProperty="(Grid.Row)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetailTitlePanel" Storyboard.TargetProperty="(Grid.Column)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetail" Storyboard.TargetProperty="Padding">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="20,0,20,0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemDetailGrid" Storyboard.TargetProperty="Margin">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,0,60"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemTitle" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource TitleTextStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemTitle" Storyboard.TargetProperty="Margin">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="itemSubtitle" Storyboard.TargetProperty="Style">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource CaptionTextStyle}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+    </Grid>
+</Page>

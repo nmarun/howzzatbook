@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/BookModel" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/BookModel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://services.arunmahendrakar.com/BookReviewService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="MatchingBookTitlesRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TitleToBeMatched" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MatchingBookTitlesRequest" nillable="true" type="tns:MatchingBookTitlesRequest" />
+  <xs:complexType name="MatchingBookTitlesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MatchingBookTitles" nillable="true" type="tns:ArrayOfBook" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MatchingBookTitlesResponse" nillable="true" type="tns:MatchingBookTitlesResponse" />
+  <xs:complexType name="ArrayOfBook">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Book" nillable="true" type="tns:Book" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBook" nillable="true" type="tns:ArrayOfBook" />
+  <xs:complexType name="Book">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Authors" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="CustomerReviewUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DirectLinkOnWebsite" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DisplayTitle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ImageUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Isbn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumberOfPages" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PublicationDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Publisher" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Title" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Book" nillable="true" type="tns:Book" />
+  <xs:complexType name="BooksByAuthorRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AuthorName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BooksByAuthorRequest" nillable="true" type="tns:BooksByAuthorRequest" />
+  <xs:complexType name="BookReviewsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AmazonCustomerReviewUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AmazonSiteLinkUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Isbn" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BookReviewsRequest" nillable="true" type="tns:BookReviewsRequest" />
+  <xs:complexType name="BookReviewsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookReviewContext" nillable="true" type="tns:BookReviewContext" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BookReviewsResponse" nillable="true" type="tns:BookReviewsResponse" />
+  <xs:complexType name="BookReviewContext">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookReviewAggregate" nillable="true" type="tns:BookReview" />
+      <xs:element minOccurs="0" name="BookReviews" nillable="true" type="tns:ArrayOfBookReview" />
+      <xs:element minOccurs="0" name="NoReviewsFoundText" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Observations" nillable="true" type="q2:ArrayOfstring" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BookReviewContext" nillable="true" type="tns:BookReviewContext" />
+  <xs:complexType name="BookReview">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AverageReview" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FiveStarCount" type="xs:int" />
+      <xs:element minOccurs="0" name="FourStarCount" type="xs:int" />
+      <xs:element minOccurs="0" name="LinkToSite" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LinkToSiteText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OneStarCount" type="xs:int" />
+      <xs:element minOccurs="0" name="ReviewFromSite" type="tns:ReviewSite" />
+      <xs:element minOccurs="0" name="ThreeStarCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalReviewCount" type="xs:int" />
+      <xs:element minOccurs="0" name="TwoStarCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BookReview" nillable="true" type="tns:BookReview" />
+  <xs:simpleType name="ReviewSite">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Amazon" />
+      <xs:enumeration value="Google" />
+      <xs:enumeration value="GoodReads" />
+      <xs:enumeration value="LibraryThing" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ReviewSite" nillable="true" type="tns:ReviewSite" />
+  <xs:complexType name="ArrayOfBookReview">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BookReview" nillable="true" type="tns:BookReview" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBookReview" nillable="true" type="tns:ArrayOfBookReview" />
+  <xs:complexType name="AmazonTopSellersResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TopSellersBooks" nillable="true" type="tns:ArrayOfBook" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AmazonTopSellersResponse" nillable="true" type="tns:AmazonTopSellersResponse" />
+</xs:schema>

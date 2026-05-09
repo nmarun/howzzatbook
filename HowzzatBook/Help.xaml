@@ -1,0 +1,44 @@
+﻿<Page
+    x:Class="HowzzatBook.Help"
+    IsTabStop="false"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:HowzzatBook"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Width="500" Background="#fdf6cc">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="140"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="backButton" Click="backClick" IsEnabled="{Binding Frame.CanGoBack, ElementName=pageRoot}" Style="{StaticResource BackButtonStyle}"/>
+            <TextBlock x:Name="pageTitle" Grid.Column="1" Style="{StaticResource PageHeaderTextStyle}" Text="Help" FontSize="40" Foreground="Black"/>
+        </Grid>
+        <ScrollViewer Style="{StaticResource VerticalScrollViewerStyle}" Grid.Row="1" Grid.ColumnSpan="2">
+            <Grid>
+            <TextBlock TextWrapping="Wrap" Width="430" Margin="20,0,0,0" FontSize="16" Style="{StaticResource BasicTextStyle}">
+              Howzzat Book tells you what others are thinking about a book with just a single click. It finds the reviews of a book from various sites to help you decide if the book is really worth your time.
+                <LineBreak/>
+                <LineBreak/>The application shows you the aggregate of all the reviews obtained and draws a few observations making it easy for you to decide on the book. Each book review has a link that takes you to the website of the respective company where you can see more information pertaining to the book as well as the detailed user reviews for the same. Links for Amazon and Google Books let you purchase the book as well.
+                <LineBreak/>
+                <LineBreak/>You can search by partial book title or an author name. To keep the application fast and fluid and to minimize the response time, only a subset of the search result is shown.
+                <LineBreak/>
+                <LineBreak/>The search results, either based on title or author, are mostly from Amazon and Google Books, but the application tries to collect the reviews of the book from sites like Amazon, GoodReads, Google Books and LibraryThing based on availability of the reviews. 
+                <LineBreak/>
+                <LineBreak/>The lookup to these sites are done using a service exposed by the respective website / company. These services have a rate-limit of calls that can be made in a given period of time. There is a possibility that due to network or rate-limit issues, you might not get a response from all the sites mentioned above. In such cases, just give it another shot in a few minutes.
+                <LineBreak/>
+                <LineBreak/>DISCLAIMER:
+                <LineBreak/>The search feature tries to simulate the results from Amazon and Google Books but does not guarantee the same response as on the website. Most reviews obtained are real-time however there may be a few discrepancies. The results of the search or the reviews are to be used only for informational purpose and neither this application nor the developer of this application is responsible for the content of the search result.
+            </TextBlock>
+            
+        </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

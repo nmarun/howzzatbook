@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="BookReviewService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://services.arunmahendrakar.com/BookReviewService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://services.arunmahendrakar.com/BookReviewService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://services.arunmahendrakar.com/BookReviewService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/BookModel" />
+      <xsd:import schemaLocation="http://services.arunmahendrakar.com/BookReviewService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IBookReviewService_SearchMatchingBookTitles_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchMatchingBookTitles" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_SearchMatchingBookTitles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchMatchingBookTitlesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_SearchBooksByAuthor_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBooksByAuthor" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_SearchBooksByAuthor_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchBooksByAuthorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_GetBookReviews_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBookReviews" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_GetBookReviews_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBookReviewsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_GetAmazonTopSellerBooks_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAmazonTopSellerBooks" />
+  </wsdl:message>
+  <wsdl:message name="IBookReviewService_GetAmazonTopSellerBooks_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAmazonTopSellerBooksResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IBookReviewService">
+    <wsdl:operation name="SearchMatchingBookTitles">
+      <wsdl:input wsaw:Action="http://tempuri.org/IBookReviewService/SearchMatchingBookTitles" message="tns:IBookReviewService_SearchMatchingBookTitles_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IBookReviewService/SearchMatchingBookTitlesResponse" message="tns:IBookReviewService_SearchMatchingBookTitles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchBooksByAuthor">
+      <wsdl:input wsaw:Action="http://tempuri.org/IBookReviewService/SearchBooksByAuthor" message="tns:IBookReviewService_SearchBooksByAuthor_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IBookReviewService/SearchBooksByAuthorResponse" message="tns:IBookReviewService_SearchBooksByAuthor_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBookReviews">
+      <wsdl:input wsaw:Action="http://tempuri.org/IBookReviewService/GetBookReviews" message="tns:IBookReviewService_GetBookReviews_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IBookReviewService/GetBookReviewsResponse" message="tns:IBookReviewService_GetBookReviews_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAmazonTopSellerBooks">
+      <wsdl:input wsaw:Action="http://tempuri.org/IBookReviewService/GetAmazonTopSellerBooks" message="tns:IBookReviewService_GetAmazonTopSellerBooks_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IBookReviewService/GetAmazonTopSellerBooksResponse" message="tns:IBookReviewService_GetAmazonTopSellerBooks_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IBookReviewService" type="tns:IBookReviewService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SearchMatchingBookTitles">
+      <soap:operation soapAction="http://tempuri.org/IBookReviewService/SearchMatchingBookTitles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBooksByAuthor">
+      <soap:operation soapAction="http://tempuri.org/IBookReviewService/SearchBooksByAuthor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBookReviews">
+      <soap:operation soapAction="http://tempuri.org/IBookReviewService/GetBookReviews" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAmazonTopSellerBooks">
+      <soap:operation soapAction="http://tempuri.org/IBookReviewService/GetAmazonTopSellerBooks" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BookReviewService">
+    <wsdl:port name="BasicHttpBinding_IBookReviewService" binding="tns:BasicHttpBinding_IBookReviewService">
+      <soap:address location="http://services.arunmahendrakar.com/BookReviewService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
